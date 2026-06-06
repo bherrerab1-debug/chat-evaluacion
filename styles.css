@@ -1,0 +1,167 @@
+/* ===== CONFIGURACIÓN Y VARIABLES ===== */
+:root {
+    --bg-main: #080b10;
+    --bg-card: rgba(22, 27, 34, 0.7);
+    --border-color: #30363d;
+    --neon-blue: #007acc;
+    --neon-green: #00ff66;
+    --text-main: #f0f6fc;
+    --text-muted: #8b949e;
+    --error-red: #ff7b72;
+}
+
+* {
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: radial-gradient(circle at center, #111827 0%, #030712 100%);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== CONTENEDORES PRO (GLASSMORPHISM) ===== */
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 40px 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* Caja de chat más ancha y estilizada */
+.chat-container {
+    max-width: 750px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== PLANTA DE TÍTULOS ===== */
+h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #58a6ff, #007acc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ===== INPUTS MODERNOS ===== */
+input {
+    width: 100%;
+    padding: 14px 16px;
+    margin: 12px 0;
+    background: rgba(13, 17, 23, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.95rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.25);
+}
+
+/* ===== BOTONES PREMIUM ===== */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #238636, #2ea043);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(46, 160, 67, 0.2);
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(46, 160, 67, 0.4);
+    background: linear-gradient(135deg, #2ea043, #3fb950);
+}
+
+/* ===== MENSAJES Y ÁREA DE CHAT ===== */
+.messages-container {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 20px;
+}
+
+/* Personalización del Scrollbar */
+.messages-container::-webkit-scrollbar {
+    width: 6px;
+}
+.messages-container::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 10px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    background: rgba(33, 38, 45, 0.5);
+    margin: 12px 0;
+    padding: 14px;
+    border-radius: 8px;
+    border-left: 4px solid var(--neon-blue);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Distinguir tus propios mensajes */
+li.own-message {
+    border-left: 4px solid var(--neon-green);
+    background: rgba(35, 134, 54, 0.1);
+}
+
+#messageForm {
+    display: flex;
+    gap: 12px;
+}
+
+#messageForm input {
+    margin: 0;
+}
+
+#messageForm button {
+    width: 140px;
+}
+
+/* ===== FEEDBACK DE ERROR ===== */
+#error {
+    color: var(--error-red);
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 500;
+}
